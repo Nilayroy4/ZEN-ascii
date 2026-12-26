@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#080e11">
+  <meta name="description" content="A personal start page for web searches, saved links, and text files.">
+  <title>ZEN</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap">
+  <link rel="stylesheet" href="./search.css?v=19">
+  <script type="module" src="./search.js?v=72"></script>
+</head>
+<body data-scene="moth">
+  <div class="ambient" aria-hidden="true"><canvas id="scene"></canvas></div>
+  <div id="pinned-widgets" class="pinned-widgets" aria-label="Dropped widgets"></div>
+  <header class="top">
+    <a class="brand" href="./index.html" aria-label="ZEN home">ZEN</a>
+    <div class="top-actions">
+      <button id="open-widgets" class="outline" type="button" aria-expanded="false" aria-controls="widgets-drawer"><span aria-hidden="true">⊞</span> Widgets</button>
+      <button id="open-settings" class="outline" type="button"><span aria-hidden="true">⚙</span> Settings</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="workspace" aria-labelledby="greeting">
+      <div class="greeting">
+        <canvas id="torii-logo" class="torii-logo" role="img" aria-label="ZEN Torii gate"></canvas>
+        <h1 id="greeting">Good morning.</h1>
+      </div>
+
+      <div class="search-slot">
+        <form id="search-form" class="search">
+          <div class="search-input">
+            <span class="magnifier" aria-hidden="true"></span>
+            <input id="query" type="text" aria-label="Search or enter an address" placeholder="Search the web or enter a URL" autocomplete="off" enterkeyhint="search">
+            <kbd class="shortcut" aria-hidden="true">/</kbd>
+          </div>
+          <div class="search-actions">
+            <div class="search-tools">
+              <label class="visually-hidden" for="scope">Search scope</label>
+              <select id="scope"><option value="web">Web</option><option value="links">Saved links</option><option value="files">Text files</option></select>
+              <button id="add-files" type="button" class="quiet"><span aria-hidden="true">＋</span> Add files</button>
+              <input id="file-picker" type="file" accept=".txt,.md,.csv,.json,.log,.tsv,.xml,.yaml,.yml,.html,text/*" multiple hidden>
+            </div>
+          </div>
+          <button class="submit" type="submit" aria-label="Search">↗</button>
+          <ul id="file-list" class="file-list" aria-label="Loaded files" hidden></ul>
+        </form>
+      </div>
+      <p id="status" class="status" role="status"></p>
+      <section id="results" class="results" aria-labelledby="results-heading" hidden>
+        <h2 id="results-heading" tabindex="-1">Results</h2>
+        <ul id="result-list"></ul>
+      </section>
+
+      <section class="saved" aria-labelledby="saved-heading">
+        <div class="section-heading">
+          <h2 id="saved-heading">Quick links</h2>
+          <button id="add-link" class="quiet" type="button">＋ Add link</button>
+        </div>
+        <ul id="links" class="links"></ul>
+      </section>
+    </section>
+  </main>
+
+  <footer>
+    <fieldset class="scenes">
+      <legend class="visually-hidden">Ambient scene</legend>
+      <label><input type="radio" name="scene" value="moth" checked><span><i></i>Butterfly</span></label>
+      <label><input type="radio" name="scene" value="koi"><span><i></i>Koi</span></label>
+      <label><input type="radio" name="scene" value="jelly"><span><i></i>Jellyfish</span></label>
+      <label><input type="radio" name="scene" value="cosmic"><span><i></i>Cosmic</span></label>
+      <label><input type="radio" name="scene" value="whale"><span><i></i>Whale</span></label>
+    </fieldset>
+  </footer>
+
+  <dialog id="settings" aria-labelledby="settings-title">
+    <form id="settings-form">
+      <header class="settings-head"><h2 id="settings-title">Settings</h2><button type="button" class="outline" data-close aria-label="Close settings">×</button></header><div class="settings-scroll">
+      <label class="field">Your name<input id="name" maxlength="40" placeholder="Optional" autocomplete="given-name"></label>
+      <label class="field">Search engine
+        <select id="engine"><option value="duckduckgo">DuckDuckGo</option><option value="google">Google</option><option value="bing">Bing</option></select>
+      </label>
+      <div class="tweak-actions"><h3 id="animal-tweaks-title">Animal tweaks</h3><button id="copy-tweaks" type="button" class="outline">Copy</button><button id="reset-tweaks" type="button" class="outline">Reset</button></div><label class="checkbox"><input type="checkbox" id="motion"> Animate the animals</label><small id="copy-status" role="status"></small><div id="tweaks"></div></div>
+      <div class="dialog-actions"><button class="outline" type="button" data-close>Cancel</button><button class="primary" type="submit">Save</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="link-dialog" aria-labelledby="link-title">
+    <form id="link-form">
+      <h2 id="link-title">Add a quick link</h2>
+      <label class="field">Name<input id="link-name" maxlength="70" required></label>
+      <label class="field">Web address<input id="link-url" inputmode="url" placeholder="example.com" required></label>
+      <div class="dialog-actions"><button class="outline" type="button" data-close>Cancel</button><button class="primary" type="submit">Save link</button></div>
+    </form>
+  </dialog>
+
+  <div id="widgets-drawer" class="widgets-drawer" role="dialog" aria-modal="true" aria-labelledby="widgets-title" aria-hidden="true" inert>
+    <div class="widgets-backdrop" data-widgets-backdrop></div>
+    <aside class="widgets-sheet">
+      <header class="widgets-drawer-head">
+        <h2 id="widgets-title">Widgets</h2>
+        <button type="button" class="outline" data-widgets-close aria-label="Close widgets">×</button>
+      </header>
+      <div class="widgets-chips" aria-label="Toggle widgets"></div>
+      <div class="widgets-body"></div>
+    </aside>
+  </div>
+</body>
+</html>
